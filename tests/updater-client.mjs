@@ -320,9 +320,11 @@ const emptyBundle = wrapClient(stripTypeScriptTypes(assembleUpdaterClient({ upda
     && !settings.texts.includes("未配置更新来源"));
   const updaterHelp = collectElements(settings.tree, (node) => node.props && node.props.label === "更新说明").pop();
   const updaterHelpText = updaterHelp && typeof updaterHelp.props.text === "string" ? updaterHelp.props.text : "";
-  ok("设置入口带简短使用说明（HelpTip）", Boolean(updaterHelp) && updaterHelpText.includes("默认不自动检查")
-    && updaterHelpText.includes("检查只做预览，不会安装") && updaterHelpText.includes("同版本不算更新")
-    && updaterHelpText.includes("旧的 0.1.24 无源包不能自行升级"), updaterHelpText);
+  ok("设置入口带简短使用说明（HelpTip）", Boolean(updaterHelp)
+    && updaterHelpText.includes("从 GitHub Releases 手动检查更新")
+    && updaterHelpText.includes("检查和预览不会安装")
+    && updaterHelpText.includes("安装需确认")
+    && updaterHelpText.includes("同版本不提示更新"), updaterHelpText);
   ok("mount 后不自动检查（零网络）", fetchCalls.length === 0, JSON.stringify(fetchCalls.map((c) => c.url)));
   const beforeOpen = fetchCalls.length;
   settings.props.updater.open();

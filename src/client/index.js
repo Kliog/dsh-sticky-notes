@@ -2288,7 +2288,7 @@
           React.createElement(HelpTip, {
             label: "更新说明",
             id: "ksn-help-updater",
-            text: "更新来源是本机发布目录（绝对路径）；换机要改 update.config.json 并重建。默认不自动检查；点「更新…」才读目录。检查只做预览，不会安装；安装需你确认走官方流程。已有持久化来源清单时优先于这里的默认来源；同版本不算更新。旧的 0.1.24 无源包不能自行升级，需要手动安装 0.1.25。"
+            text: "从 GitHub Releases 手动检查更新；检查和预览不会安装，安装需确认；同版本不提示更新。"
           })
         ),
         updaterNotice

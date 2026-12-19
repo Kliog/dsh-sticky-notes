@@ -1,8 +1,7 @@
 # dsh-sticky-notes 测试
 
 本目录的用例都是**离线**的：不启动宿主、不联网、不调用真实模型、不读写真实便签。
-远端更新链路由进程内 stub 覆盖（`tests/updater-remote-release.mjs`）；对真实 GitHub Releases
-的连通性检查属于发布后的验收，不属于本仓库的测试。
+远端更新链路由进程内 stub 覆盖（`tests/updater-remote-release.mjs`）。
 
 ## 环境要求
 
@@ -42,14 +41,14 @@
 | `updater-config.mjs` | 上游字节/许可、GitHub-only 部署配置、构建可重复性与内嵌配置一致 |
 | `updater-host.mjs` | 生产接线注册官方 9 条路由；空 allowlist 零写零网；合成配置的合法/非法本地路径 |
 | `updater-client.mjs` | 空来源不 mount；生产配置（GitHub 来源）打开不检查、显式检查只打离线 stub；安装 API 零调用 |
-| `updater-local-publish.mjs` | 临时合成发布根 + 官方 handler：旧版身份发现新版、同版 not-newer、根外/校验和拒绝 |
+| `updater-local-publish.mjs` | 临时合成发布根 + 官方 handler：较旧版本发现新版、同版 not-newer、根外/校验和拒绝 |
 | `updater-remote-release.mjs` | 合成 GitHub Releases（transport stub）：仓库/主机白名单、资产名、SHA256SUMS、仅手动 |
 | `browser-boot.mjs` | 真实浏览器 boot 契约（环境依赖型：无 DSH web + token 时显式跳过，不算离线链路） |
 
 ## 夹具
 
-- `fixtures/0.1.23/`：从 0.1.23 冻结的宿主 `lib/index.js` 复制来的**只读基线输入**，仅供
-  `runtime-split` / `assembly-split` 做旧/新对照；不参与运行时，不是产品代码。
+- `fixtures/0.1.23/`：冻结的**只读基线输入**（测试夹具），仅供
+  `runtime-split` / `assembly-split` 做对照；不参与运行时，不是产品代码。
   可用 `STICKY_NOTES_BASELINE=/abs/path/to/0.1.23/lib/index.js` 覆盖。
 - `fixtures/synthetic-seed/`：**纯合成**的便签样例与标签台账（`seed-fixture.mjs` 只读校验它们的
   解析与引用一致性），与真实部署数据无关，也不是运行时输入。
