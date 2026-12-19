@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sticky notes",
+    "description": "File-backed sticky notes in three scopes (global, local preset, private session): a right-sidebar tab with tags, usage and settings dialogs, seven model tools whose writes stay limited to the current session, and fixed/automatic injection into requests. The embedded updater lists releases only from the pinned GitHub repository, checks on demand, previews before it verifies checksums, and never installs — installation stays in the official plugin flow.",
+    "detail": "docs/DETAIL.md"
+  }
+}

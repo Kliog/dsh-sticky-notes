@@ -1,0 +1,51 @@
+{
+  "name": "@vagrant/dsh-sticky-notes",
+  "version": "0.1.28",
+  "private": true,
+  "description": "便利贴插件：为 DSH 提供全局、预设和会话三种作用域的文件型记事本",
+  "license": "MIT",
+  "author": "Kliog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kliog/dsh-sticky-notes.git"
+  },
+  "engines": {
+    "dsh": "0.2.3-alpha.3"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "update.config.json",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "THIRD-PARTY-NOTICES.md",
+    "README.md",
+    "package.json"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:build": "node scripts/build.mjs --check",
+    "check:client": "node tools/stamp-client-build.mjs --check"
+  }
+}

@@ -1,0 +1,5 @@
+# 便利贴插件自带的组合补丁（0.1.7 官方形态：插件包本身就是 bundle）。
+# 由 profile 的 plugin_manager install_bundle 安装；行内容 = 本包自身的挂载。
+- insert:
+    - id: dsh-sticky-notes
+      name: "@vagrant/dsh-sticky-notes"

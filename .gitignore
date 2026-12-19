@@ -1,0 +1,9 @@
+# Node / npm
+node_modules/
+
+# 构建产物（由 scripts/build.mjs 从 src/ + update.config.json 生成）
+lib/client.js
+lib/updater/
+
+# 本地打包输出
+*.tgz

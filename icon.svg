@@ -1,0 +1,13 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sticky notes">
+  <defs>
+    <linearGradient id="sticky-note-paper" x1="7" y1="5" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFDF7E"/>
+      <stop offset="1" stop-color="#F7C145"/>
+    </linearGradient>
+  </defs>
+  <path d="M9 5h18a4 4 0 0 1 4 4v13l-9 9H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" fill="url(#sticky-note-paper)"/>
+  <path d="M22 31v-5a4 4 0 0 1 4-4h5l-9 9Z" fill="#FFF2BC"/>
+  <path d="M12 12.5h12" stroke="#A87415" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+  <path d="M12 17.5h12" stroke="#A87415" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+  <path d="M12 22.5h6" stroke="#A87415" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+</svg>
