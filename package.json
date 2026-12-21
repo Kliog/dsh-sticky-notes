@@ -1,6 +1,6 @@
 {
   "name": "@vagrant/dsh-sticky-notes",
-  "version": "0.1.28",
+  "version": "0.1.29",
   "private": true,
   "description": "便利贴插件：为 DSH 提供全局、预设和会话三种作用域的文件型记事本",
   "license": "MIT",

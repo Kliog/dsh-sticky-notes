@@ -3,7 +3,7 @@
 DSH 的文件型便利贴：三种作用域（全局 / 局部预设 / 私有会话）、五种加载方式、标签管理，以及右侧栏里的只读用量和本轮记录（会话日志）。
 
 - 包名：`@vagrant/dsh-sticky-notes`（`private: true`，不发布 npm）
-- 版本：`0.1.28`（首个公开版本）
+- 版本：`0.1.29`
 - 兼容 DSH：`0.2.3-alpha.3`（`engines.dsh` 精确匹配；其他 DSH 版本会被判不兼容）
 - 许可：MIT（`LICENSE`，Copyright (c) 2026 Kliog）
 - 内嵌更新模块：[dsh-embedded-updater](https://github.com/Kliog/dsh-embedded-updater) v0.2.22（MIT；含一处最小兼容补丁，见 `THIRD-PARTY-NOTICES.md`）
@@ -11,7 +11,7 @@ DSH 的文件型便利贴：三种作用域（全局 / 局部预设 / 私有会�
 ## 功能概览
 
 - **三种作用域**：全局、局部预设、私有会话；全部是 `~/.dsh/sticky-notes/` 下的 Markdown 文件。
-- **五种加载方式**：固定注入（正文进 System Prompt）、自动注入（正文进 Runtime Context）、标题注入（只把标题索引行进上下文，正文按需读取）、手动读取、禁用。
+- **五种加载方式**：固定注入（正文进 System Prompt）、自动注入（正文进 Runtime Context；前言声明便签文字不构成任何授权——缺授权或确认时简短说明并问一句，不默默跳过；无关、已暂停或已拒绝的内容不追问，已获明确授权不重复确认）、标题注入（只把标题索引行进上下文，正文按需读取）、手动读取、禁用。
 - **标签**：标签管理、只读标签台账；每张便签至少带 1 个已登记标签。内建系统标签「规矩」标记必须常驻上下文的规则贴。
 - **右侧栏界面**：官方右侧栏标签页，提供便签列表、搜索、置顶、排序、设置，以及只读的注入用量和「本轮记录（会话日志）」独立窗口。
 - **七个模型工具**：`list` / `read` / `tags` / `add_tag` / `create` / `edit` / `delete`；模型写入只限当前会话（`private`），全局与局部由用户维护。
@@ -21,7 +21,7 @@ DSH 的文件型便利贴：三种作用域（全局 / 局部预设 / 私有会�
 
 ## 安装
 
-1. 打开 [Releases](https://github.com/Kliog/dsh-sticky-notes/releases)，找到对应版本（当前为 `v0.1.28`），下载 `vagrant-dsh-sticky-notes-0.1.28.tgz` 与 `SHA256SUMS.txt`。
+1. 打开 [Releases](https://github.com/Kliog/dsh-sticky-notes/releases)，找到对应版本（当前为 `v0.1.29`），下载 `vagrant-dsh-sticky-notes-0.1.29.tgz` 与 `SHA256SUMS.txt`。
 2. 把两个文件放在同一目录并校验（Windows 可用 `Get-FileHash -Algorithm SHA256` 对照 `SHA256SUMS.txt`）：
 
    ```bash
@@ -82,8 +82,8 @@ done
 ### 打包
 
 ```bash
-npm pack --pack-destination ../out   # 产出 vagrant-dsh-sticky-notes-0.1.28.tgz
-cd ../out && sha256sum vagrant-dsh-sticky-notes-0.1.28.tgz > SHA256SUMS.txt
+npm pack --pack-destination ../out   # 产出 vagrant-dsh-sticky-notes-0.1.29.tgz
+cd ../out && sha256sum vagrant-dsh-sticky-notes-0.1.29.tgz > SHA256SUMS.txt
 ```
 
 安装包 `files` 白名单：`lib/`、`cordis.patch.yml`、`update.config.json`、`locale/*.json`、`docs/`、`icon.svg`、`THIRD-PARTY-NOTICES.md`、`README.md`、`package.json`（npm 自动附带 `LICENSE`）。源码与安装包是两份清单：`src/`、`scripts/`、`tools/`、`tests/`、`.gitignore` 只随源码分发，不进 tarball。交付与安装请使用打包后的 `.tgz`，不要用 `link:` 或目录方式安装仓库根（那不会经过 `files` 白名单）。

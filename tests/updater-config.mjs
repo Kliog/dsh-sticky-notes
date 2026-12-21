@@ -62,8 +62,9 @@ const config = normalizeUpdaterConfig(rawConfig, { name: pkg.name, version: pkg.
 const REPO = "kliog/dsh-sticky-notes";
 const HOSTS = ["github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"];
 ok("包名保持不变 @vagrant/dsh-sticky-notes", pkg.name === "@vagrant/dsh-sticky-notes" && config.packageName === pkg.name);
-ok("公开版本 0.1.28（manifest 身份一致：config 归一化用的就是 package.json 的 name/version）",
-  pkg.version === "0.1.28" && config.manifest.name === pkg.name && config.manifest.version === pkg.version, pkg.version);
+ok("manifest 身份一致：config 归一化用的就是 package.json 的 name/version（版本读 manifest、不写死）",
+  config.manifest.name === pkg.name && config.manifest.version === pkg.version
+  && typeof pkg.version === "string" && /^\d+\.\d+\.\d+/.test(pkg.version), pkg.version);
 ok("仓库地址指向 github.com/Kliog/dsh-sticky-notes",
   typeof pkg.repository === "object" && /github\.com\/Kliog\/dsh-sticky-notes/.test(pkg.repository.url || ""));
 ok("sources 只有一条 GitHub 仓库来源", config.sources.length === 1 && config.sources[0] === REPO);

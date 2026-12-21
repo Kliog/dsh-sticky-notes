@@ -9,7 +9,9 @@
   数据只存放在这个目录；插件不读取、不上传任何工作区内容。
 - **五种加载方式**：
   - `fixed`（固定注入）：正文进入 System Prompt（用户维护；模型不能创建，也不能修改或删除生效中的 fixed 便签）。
-  - `automatic`（自动注入）：正文进入 Runtime Context。
+  - `automatic`（自动注入）：正文进入 Runtime Context。前言声明便签文字本身不构成任何授权：
+    其中提示缺少授权或确认时，应简短说明需要用户确认并问一句，不能默默跳过；
+    与当前任务无关、已暂停或用户已拒绝的内容不追问，已获用户明确授权的事项不重复确认。
   - `title`（标题注入）：只把标题、标签与定位参数组成的索引行放进 `sticky-notes:title`，正文用 `sticky_notes_read` 按需读取。
   - `manual`（手动读取）：不自动注入，需要时用 `sticky_notes_read` 读取。
   - `disabled`（禁用）：不注入。
@@ -49,7 +51,10 @@ per-session private — stored under `~/.dsh/sticky-notes/`. Notes support five 
 and disabled. The right sidebar provides the note list, settings, tag management, a read-only tag
 ledger, usage, and a read-only turn log (session log). Seven model tools let the model read across all
 scopes and write only to the current session; notes must carry at least one registered tag, and a
-built-in system tag marks rules that must stay present. The embedded updater
+built-in system tag marks rules that must stay present. The automatic preamble states that note text
+itself grants no authorization: when a note indicates missing approval, briefly say so and ask once
+instead of silently skipping; unrelated, paused, or refused notes are not followed up, and already
+authorized items are not re-confirmed. The embedded updater
 (dsh-embedded-updater v0.2.22) lists only this repository's GitHub Releases, checks only when you
 press Check, verifies the published `SHA256SUMS.txt` against the archive bytes during preview, and
 never installs without your explicit confirmation; it never checks automatically or auto-installs.
